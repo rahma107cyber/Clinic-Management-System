@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clinic management dashboard demo">
+  <title>CarePoint | Clinic Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><span>CarePoint</span></div>
+    <nav>
+      <button class="nav-link active" data-view="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-view="patients">♙ <span>Patients</span></button>
+      <button class="nav-link" data-view="appointments">▣ <span>Appointments</span></button>
+    </nav>
+    <div class="sidebar-note"><strong>Clinic workspace</strong><p>Portfolio demonstration using fictional data only.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div><p class="eyebrow" id="todayLabel"></p><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="avatar">DR</div>
+    </header>
+
+    <section class="view active" id="dashboardView">
+      <div class="welcome">
+        <div><p class="eyebrow light">YOUR CLINIC AT A GLANCE</p><h2>Welcome back, Dr. Morgan 👋</h2><p>Here’s what’s happening at your clinic today.</p></div>
+        <button class="primary-btn" id="quickAddPatient">＋ Add patient</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total patients</span><b>♙</b></div><strong id="totalPatients">0</strong><small>Registered patients</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Appointments</span><b>◷</b></div><strong id="totalAppointments">0</strong><small>Scheduled appointments</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed visits</span><b class="green">✓</b></div><strong id="completedVisits">0</strong><small>Marked as completed</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending visits</span><b class="orange">⌛</b></div><strong id="pendingVisits">0</strong><small>Awaiting consultation</small></article>
+      </div>
+      <article class="panel">
+        <div class="panel-heading"><div><h3>Upcoming appointments</h3><p>Your next scheduled visits</p></div><button class="text-btn" data-go="appointments">View all →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date & time</th><th>Status</th></tr></thead><tbody id="upcomingRows"></tbody></table></div>
+        <p class="empty-state" id="upcomingEmpty">No appointments yet. Add an appointment to get started.</p>
+      </article>
+      <article class="panel overview"><div class="panel-heading"><div><h3>Clinic overview</h3><p>Demo workspace information</p></div><span class="spark">✦</span></div><div class="overview-row"><span>Clinic status</span><strong class="green-text">Open</strong></div><div class="overview-row"><span>Departments</span><strong>General medicine</strong></div><div class="overview-row"><span>Data storage</span><strong>Browser local storage</strong></div><div class="notice">This is a front-end portfolio demo. Use fictional patient data only.</div></article>
+    </section>
+
+    <section class="view" id="patientsView">
+      <div class="section-toolbar"><div><h2>Patients</h2><p>Manage your clinic patient records.</p></div><button class="primary-btn" id="addPatientBtn">＋ Add patient</button></div>
+      <div class="panel">
+        <div class="search-row"><input id="patientSearch" type="search" placeholder="Search by patient name, phone, or email..."></div>
+        <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Phone</th><th>Email</th><th>Age</th><th>Actions</th></tr></thead><tbody id="patientRows"></tbody></table></div>
+        <p class="empty-state" id="patientsEmpty">No patients found. Add your first patient.</p>
+      </div>
+    </section>
+
+    <section class="view" id="appointmentsView">
+      <div class="section-toolbar"><div><h2>Appointments</h2><p>Schedule and track patient visits.</p></div><button class="primary-btn" id="addAppointmentBtn">＋ Add appointment</button></div>
+      <div class="panel">
+        <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date & time</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody id="appointmentRows"></tbody></table></div>
+        <p class="empty-state" id="appointmentsEmpty">No appointments scheduled yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="patientModal">
+    <form class="modal" id="patientForm">
+      <div class="modal-head"><div><h2 id="patientModalTitle">Add patient</h2><p>Enter the patient details below.</p></div><button type="button" class="close-btn" data-close="patientModal">×</button></div>
+      <input type="hidden" id="patientId">
+      <label>Full name<input id="patientName" required maxlength="70" placeholder="e.g. Alex Johnson"></label>
+      <div class="form-grid"><label>Phone<input id="patientPhone" required type="tel" placeholder="+20 100 000 0000"></label><label>Age<input id="patientAge" required type="number" min="1" max="120" placeholder="25"></label></div>
+      <label>Email<input id="patientEmail" type="email" placeholder="patient@example.com"></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="patientModal">Cancel</button><button class="primary-btn" type="submit">Save patient</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="appointmentModal">
+    <form class="modal" id="appointmentForm">
+      <div class="modal-head"><div><h2>Add appointment</h2><p>Schedule a patient visit.</p></div><button type="button" class="close-btn" data-close="appointmentModal">×</button></div>
+      <label>Patient<select id="appointmentPatient" required><option value="">Choose a patient</option></select></label>
+      <div class="form-grid"><label>Doctor<input id="doctorName" required value="Dr. Morgan"></label><label>Date & time<input id="appointmentDate" required type="datetime-local"></label></div>
+      <label>Reason<input id="appointmentReason" required maxlength="100" placeholder="General consultation"></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="appointmentModal">Cancel</button><button class="primary-btn" type="submit">Save appointment</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
