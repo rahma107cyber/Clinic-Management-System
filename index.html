@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clinic Management System demo dashboard built with HTML, CSS and JavaScript." />
+  <title>CarePoint | Clinic Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">✚</span><span>CarePoint</span></div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-link" data-view="patients"><span>♙</span> Patients</button>
+    <button class="nav-link" data-view="appointments"><span>◷</span> Appointments</button>
+    <div class="sidebar-note">
+      <div class="note-icon">✦</div>
+      <strong>Care made simple</strong>
+      <p>Keep your clinic organized and focused on patients.</p>
+    </div>
+    <div class="profile"><div class="avatar">DR</div><div><strong>Dr. Riley Morgan</strong><small>Clinic Administrator</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div><span class="eyebrow">TUESDAY, 08 DECEMBER 2026</span><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><span class="status"><i></i> Clinic open</span><div class="top-avatar">DR</div></div>
+    </header>
+
+    <section id="dashboardView" class="view">
+      <div class="welcome"><div><p class="eyebrow light">YOUR CLINIC AT A GLANCE</p><h2>Good morning, Dr. Morgan 👋</h2><p>Here’s what’s happening at your clinic today.</p></div><button class="primary-btn" id="quickAdd">＋ Add patient</button></div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Total patients</span><b class="stat-icon blue">♙</b></div><strong id="patientCount">0</strong><small>Registered in this demo</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Appointments</span><b class="stat-icon purple">◷</b></div><strong id="appointmentCount">0</strong><small>Scheduled appointments</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed visits</span><b class="stat-icon green">✓</b></div><strong id="completedCount">0</strong><small>Marked as completed</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending visits</span><b class="stat-icon orange">⌛</b></div><strong id="pendingCount">0</strong><small>Awaiting consultation</small></article>
+      </div>
+      <div class="content-grid">
+        <section class="panel"><div class="panel-heading"><div><h3>Upcoming appointments</h3><p>Your next scheduled visits</p></div><button class="text-btn" data-go="appointments">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th></tr></thead><tbody id="upcomingRows"></tbody></table></div></section>
+        <section class="panel tips"><div class="panel-heading"><div><h3>Clinic overview</h3><p>Demo workspace information</p></div><span class="spark">✦</span></div><div class="overview-line"><span>Clinic status</span><strong class="good">Open</strong></div><div class="overview-line"><span>Departments</span><strong>General medicine</strong></div><div class="overview-line"><span>Data storage</span><strong>Browser local storage</strong></div><div class="notice">This is a front-end portfolio demo. Use fictional patient data only.</div></section>
+      </div>
+    </section>
+
+    <section id="patientsView" class="view hidden">
+      <div class="section-toolbar"><div><h2>Patients</h2><p>Manage the clinic’s patient directory.</p></div><button class="primary-btn" id="addPatientBtn">＋ Add patient</button></div>
+      <section class="panel"><div class="panel-heading"><div><h3>Patient directory</h3><p id="patientSubtitle">All registered patients</p></div><input class="search" id="patientSearch" placeholder="Search patients..." /></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Phone</th><th>Age</th><th>Last visit</th><th>Action</th></tr></thead><tbody id="patientRows"></tbody></table></div></section>
+    </section>
+
+    <section id="appointmentsView" class="view hidden">
+      <div class="section-toolbar"><div><h2>Appointments</h2><p>Track and update patient visits.</p></div><button class="primary-btn" id="addAppointmentBtn">＋ New appointment</button></div>
+      <section class="panel"><div class="panel-heading"><div><h3>Appointment schedule</h3><p>Update a visit status as it progresses.</p></div><select class="search" id="statusFilter"><option value="all">All statuses</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Update</th></tr></thead><tbody id="appointmentRows"></tbody></table></div></section>
+    </section>
+    <footer>CarePoint Clinic Management Demo <span>Built with HTML · CSS · JavaScript</span></footer>
+  </main>
+
+  <dialog id="patientDialog"><form method="dialog" id="patientForm"><div class="dialog-head"><div><p class="eyebrow">PATIENT DIRECTORY</p><h3>Add a patient</h3></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div><label>Full name<input name="name" required placeholder="e.g. Alex Johnson" /></label><div class="form-row"><label>Age<input name="age" type="number" min="1" max="120" required placeholder="Age" /></label><label>Phone<input name="phone" required placeholder="+20..." /></label></div><label>Last visit<input name="lastVisit" type="date" /></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="savePatient" value="default">Save patient</button></div></form></dialog>
+
+  <dialog id="appointmentDialog"><form method="dialog" id="appointmentForm"><div class="dialog-head"><div><p class="eyebrow">CLINIC SCHEDULE</p><h3>New appointment</h3></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div><label>Patient name<input name="patient" required placeholder="Patient full name" /></label><label>Doctor<input name="doctor" required value="Dr. Riley Morgan" /></label><div class="form-row"><label>Date<input name="date" type="date" required /></label><label>Time<input name="time" type="time" required /></label></div><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" value="default">Save appointment</button></div></form></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
